@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowDay — Tasks Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="../styles/screens.css" />
+  <link rel="stylesheet" href="../styles/pages.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="device-bezel">
+      <div class="device-notch"><span class="notch-speaker"></span><span class="notch-camera"></span></div>
+      <div class="mobile-frame">
+        <header class="status-bar">
+          <span class="status-time">9:41</span>
+          <div class="status-icons">
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="6.5" width="2.5" height="4.5" rx="0.8"/><rect x="4" y="4.5" width="2.5" height="6.5" rx="0.8"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.8"/><rect x="12" y="0.5" width="2.5" height="10.5" rx="0.8"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 8.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Zm-3.2-2.1a4.7 4.7 0 0 1 6.4 0l-1.1 1.1a3.2 3.2 0 0 0-4.2 0L4.3 6.4Zm-2.7-2.7a8.5 8.5 0 0 1 11.8 0l-1.1 1.1a7 7 0 0 0-9.6 0L1.6 3.7Z"/></svg>
+            <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.75" y="0.75" width="18" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="2.5" width="13.5" height="6" rx="1.2" fill="currentColor"/><path d="M20 3.8v3.4c.8-.3 1.3-.9 1.3-1.7s-.5-1.4-1.3-1.7Z" fill="currentColor"/></svg>
+          </div>
+        </header>
+
+        <div class="screen-viewport">
+          <div class="dashboard-screen screen-enter-fade">
+            <div class="dash-topbar">
+              <div class="dash-user-left">
+                <button class="icon-btn" type="button" onclick="history.back()">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+                <div>
+                  <div class="dash-greeting-sub" id="subtitle-info">2 pending · 2 done</div>
+                  <div class="dash-greeting-title">Tasks Dashboard</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs" role="tablist" id="filter-tabs">
+              <button class="filter-tab active" type="button" data-filter="all" id="tab-all">All (4)</button>
+              <button class="filter-tab" type="button" data-filter="pending" id="tab-pending">Pending (2)</button>
+              <button class="filter-tab" type="button" data-filter="completed" id="tab-completed">Completed (2)</button>
+            </div>
+
+            <!-- Add Task Button -->
+            <a href="add-task.html" class="btn btn-primary btn-full" style="text-decoration:none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add New Task</span>
+            </a>
+
+            <!-- Task List / Empty State -->
+            <div id="task-area"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <nav class="bottom-nav" aria-label="Main Navigation">
+          <a href="dashboard-home.html" class="nav-tab" style="text-decoration:none;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Home</span>
+          </a>
+          <a href="dashboard-tasks.html" class="nav-tab active" style="text-decoration:none;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Tasks</span>
+          </a>
+          <a href="dashboard-insights.html" class="nav-tab" style="text-decoration:none;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span>Insights</span>
+          </a>
+          <a href="profile.html" class="nav-tab" style="text-decoration:none;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+            <span>Profile</span>
+          </a>
+        </nav>
+
+        <div class="toast-region" id="toast-region" aria-live="polite"></div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="page-nav-strip">
+    <a href="splash.html">1. Splash</a>
+    <a href="onboarding-welcome.html">2. Welcome</a>
+    <a href="onboarding-organize.html">3. Organize</a>
+    <a href="onboarding-progress.html">4. Progress</a>
+    <a href="login.html">5. Login</a>
+    <a href="permission.html">6. Permission</a>
+    <a href="dashboard-home.html">7. Home</a>
+    <a href="dashboard-tasks.html" class="current">8. Tasks</a>
+    <a href="dashboard-insights.html">9. Insights</a>
+    <a href="profile.html">10. Profile</a>
+    <a href="add-task.html">11. Add Task</a>
+    <a href="ui-states.html">12. UI States</a>
+  </nav>
+
+  <script>
+  (function() {
+    var tasks = [
+      { id:1, title:'Finalize Q4 product roadmap', desc:'Review milestones with design & engineering leads', date:'Today · 10:30 AM', priority:'high', completed:true },
+      { id:2, title:'Prepare sprint demo deck', desc:'Add updated FlowDay prototype screenshots', date:'Today · 1:00 PM', priority:'medium', completed:false },
+      { id:3, title:'30-minute deep focus walk', desc:'Step away from screens and recharge', date:'Today · 4:30 PM', priority:'low', completed:false },
+      { id:4, title:'Send weekly stakeholder update', desc:'Summarize completed tasks and next week goals', date:'Today · 6:00 PM', priority:'medium', completed:true }
+    ];
+
+    var currentFilter = 'all';
+    var taskArea = document.getElementById('task-area');
+    var toastRegion = document.getElementById('toast-region');
+    var checkIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    var trashIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+    var emptyIllus = '<svg width="150" height="120" viewBox="0 0 150 120" fill="none"><circle cx="75" cy="60" r="50" fill="#F3F1FF"/><rect x="42" y="34" width="66" height="54" rx="14" fill="#FFFFFF" stroke="#E2DCFF" stroke-width="2"/><rect x="54" y="48" width="42" height="7" rx="3.5" fill="#E8EAF2"/><rect x="54" y="61" width="30" height="7" rx="3.5" fill="#E8EAF2"/><circle cx="102" cy="80" r="14" fill="#5146E5"/><path d="M102 74V86M96 80H108" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/></svg>';
+
+    function showToast(msg, type) {
+      var el = document.createElement('div');
+      el.className = 'toast-item ' + type;
+      el.innerHTML = '<span>' + msg + '</span>';
+      toastRegion.appendChild(el);
+      setTimeout(function() { el.remove(); }, 2800);
+    }
+
+    function updateCounts() {
+      var p = tasks.filter(function(t){return !t.completed}).length;
+      var c = tasks.filter(function(t){return t.completed}).length;
+      document.getElementById('subtitle-info').textContent = p + ' pending · ' + c + ' done';
+      document.getElementById('tab-all').textContent = 'All (' + tasks.length + ')';
+      document.getElementById('tab-pending').textContent = 'Pending (' + p + ')';
+      document.getElementById('tab-completed').textContent = 'Completed (' + c + ')';
+    }
+
+    function renderTasks() {
+      var filtered = tasks.filter(function(t) {
+        if (currentFilter === 'pending') return !t.completed;
+        if (currentFilter === 'completed') return t.completed;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        taskArea.innerHTML = '<div class="empty-state">' + emptyIllus +
+          '<h4>No tasks here yet!</h4><p>' +
+          (currentFilter === 'completed' ? 'Complete a task to see your wins stack up.' : 'Your list is clear. Ready to plan something new?') +
+          '</p><a href="add-task.html" class="btn btn-primary" style="text-decoration:none;">Create Your First Task</a></div>';
+      } else {
+        taskArea.innerHTML = '<div class="task-list">' + filtered.map(function(t) {
+          var pLabel = t.priority.charAt(0).toUpperCase() + t.priority.slice(1);
+          return '<div class="task-card ' + (t.completed ? 'is-completed' : '') + '">' +
+            '<button class="task-check-btn" type="button" data-toggle="' + t.id + '"><span class="task-checkbox">' + (t.completed ? checkIcon : '') + '</span></button>' +
+            '<div class="task-body"><div class="task-title">' + t.title + '</div><div class="task-desc">' + t.desc + '</div>' +
+            '<div class="task-meta"><span class="priority-badge priority-' + t.priority + '">' + pLabel + '</span><span class="task-date">' + t.date + '</span></div></div>' +
+            '<button class="task-delete-btn" type="button" data-delete="' + t.id + '">' + trashIcon + '</button></div>';
+        }).join('') + '</div>';
+      }
+      updateCounts();
+    }
+
+    // Filter tabs
+    document.getElementById('filter-tabs').addEventListener('click', function(e) {
+      var btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      currentFilter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.filter-tab').forEach(function(t) { t.classList.remove('active'); });
+      btn.classList.add('active');
+      renderTasks();
+    });
+
+    // Toggle / Delete
+    taskArea.addEventListener('click', function(e) {
+      var toggleBtn = e.target.closest('[data-toggle]');
+      if (toggleBtn) {
+        var id = Number(toggleBtn.getAttribute('data-toggle'));
+        var task = tasks.find(function(t) { return t.id === id; });
+        if (task) { task.completed = !task.completed; renderTasks(); if (task.completed) showToast('Task marked as completed!', 'success'); }
+      }
+      var delBtn = e.target.closest('[data-delete]');
+      if (delBtn) {
+        var did = Number(delBtn.getAttribute('data-delete'));
+        tasks = tasks.filter(function(t) { return t.id !== did; });
+        renderTasks();
+        showToast('Task removed.', 'warning');
+      }
+    });
+
+    renderTasks();
+  })();
+  </script>
+</body>
+</html>
+

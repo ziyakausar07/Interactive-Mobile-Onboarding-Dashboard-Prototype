@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowDay — Login / Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="../styles/screens.css" />
+  <link rel="stylesheet" href="../styles/pages.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="device-bezel">
+      <div class="device-notch"><span class="notch-speaker"></span><span class="notch-camera"></span></div>
+      <div class="mobile-frame">
+        <header class="status-bar">
+          <span class="status-time">9:41</span>
+          <div class="status-icons">
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="6.5" width="2.5" height="4.5" rx="0.8"/><rect x="4" y="4.5" width="2.5" height="6.5" rx="0.8"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.8"/><rect x="12" y="0.5" width="2.5" height="10.5" rx="0.8"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 8.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Zm-3.2-2.1a4.7 4.7 0 0 1 6.4 0l-1.1 1.1a3.2 3.2 0 0 0-4.2 0L4.3 6.4Zm-2.7-2.7a8.5 8.5 0 0 1 11.8 0l-1.1 1.1a7 7 0 0 0-9.6 0L1.6 3.7Z"/></svg>
+            <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.75" y="0.75" width="18" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="2.5" width="13.5" height="6" rx="1.2" fill="currentColor"/><path d="M20 3.8v3.4c.8-.3 1.3-.9 1.3-1.7s-.5-1.4-1.3-1.7Z" fill="currentColor"/></svg>
+          </div>
+        </header>
+
+        <div class="screen-viewport">
+          <div class="auth-screen screen-enter-fade">
+            <div class="auth-header">
+              <div class="auth-badge">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" fill="#5146E5"/><path d="M7.5 12.2L10.5 15.2L16.5 9" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h1>Welcome Back!</h1>
+              <p>Sign in to access your daily planner and progress.</p>
+            </div>
+
+            <!-- Demo Autofill Chip -->
+            <div class="demo-autofill-chip">
+              <span>Demo: <strong>alex@flowday.app</strong> / <strong>flowday123</strong></span>
+              <button type="button" id="fill-demo-btn">Auto-fill</button>
+            </div>
+
+            <form class="form-stack" id="auth-form" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="auth-email">Email Address</label>
+                <div class="input-wrap">
+                  <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+                  <input id="auth-email" name="email" type="email" class="input-control" placeholder="alex@flowday.app" />
+                </div>
+                <div class="field-error hidden" id="email-error">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span id="email-error-text"></span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="auth-password">Password</label>
+                <div class="input-wrap">
+                  <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                  <input id="auth-password" name="password" type="password" class="input-control has-right-btn" placeholder="Enter your password" />
+                  <button type="button" class="input-right-btn" id="toggle-pw-btn" aria-label="Show password">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <div class="field-error hidden" id="pw-error">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span id="pw-error-text"></span>
+                </div>
+              </div>
+
+              <div class="auth-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="rememberMe" checked />
+                  <span>Remember Me</span>
+                </label>
+                <button class="text-link" type="button" id="forgot-btn">Forgot Password?</button>
+              </div>
+
+              <button class="btn btn-primary btn-full" type="submit" id="login-btn">Login</button>
+            </form>
+
+            <div class="divider-line">or continue with</div>
+
+            <a href="permission.html" class="btn btn-outline btn-full" style="text-decoration:none;">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 8.9 0 11 0 13.3s.6 4.4 1.6 6.3l3.7-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/></svg>
+              <span>Continue with Google</span>
+            </a>
+
+            <div class="auth-footer">
+              New to FlowDay? <a href="signup.html" class="text-link" style="text-decoration:none;">Create Account</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toast Notification Layer -->
+        <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+        <!-- Forgot Password Modal -->
+        <div class="modal-backdrop hidden" id="modal-backdrop"></div>
+        <div class="modal-container hidden" id="modal-container" role="dialog" aria-modal="true"></div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="page-nav-strip">
+    <a href="splash.html">1. Splash</a>
+    <a href="onboarding-welcome.html">2. Welcome</a>
+    <a href="onboarding-organize.html">3. Organize</a>
+    <a href="onboarding-progress.html">4. Progress</a>
+    <a href="login.html" class="current">5. Login</a>
+    <a href="permission.html">6. Permission</a>
+    <a href="dashboard-home.html">7. Home</a>
+    <a href="dashboard-tasks.html">8. Tasks</a>
+    <a href="dashboard-insights.html">9. Insights</a>
+    <a href="profile.html">10. Profile</a>
+    <a href="add-task.html">11. Add Task</a>
+    <a href="ui-states.html">12. UI States</a>
+  </nav>
+
+  <script>
+  (function() {
+    var emailEl = document.getElementById('auth-email');
+    var pwEl = document.getElementById('auth-password');
+    var emailErr = document.getElementById('email-error');
+    var emailErrText = document.getElementById('email-error-text');
+    var pwErr = document.getElementById('pw-error');
+    var pwErrText = document.getElementById('pw-error-text');
+    var loginBtn = document.getElementById('login-btn');
+    var toastRegion = document.getElementById('toast-region');
+    var modalBackdrop = document.getElementById('modal-backdrop');
+    var modalContainer = document.getElementById('modal-container');
+
+    function showToast(msg, type) {
+      var el = document.createElement('div');
+      el.className = 'toast-item ' + type;
+      el.innerHTML = '<span>' + msg + '</span>';
+      toastRegion.appendChild(el);
+      setTimeout(function() { el.remove(); }, 2800);
+    }
+
+    // Auto-fill demo
+    document.getElementById('fill-demo-btn').addEventListener('click', function() {
+      emailEl.value = 'alex@flowday.app';
+      pwEl.value = 'flowday123';
+      emailEl.classList.remove('is-invalid');
+      pwEl.classList.remove('is-invalid');
+      emailErr.classList.add('hidden');
+      pwErr.classList.add('hidden');
+    });
+
+    // Toggle password
+    var showPw = false;
+    document.getElementById('toggle-pw-btn').addEventListener('click', function() {
+      showPw = !showPw;
+      pwEl.type = showPw ? 'text' : 'password';
+    });
+
+    // Forgot password modal
+    document.getElementById('forgot-btn').addEventListener('click', function() {
+      modalBackdrop.classList.remove('hidden');
+      modalContainer.classList.remove('hidden');
+      modalContainer.innerHTML = '<div class="modal-card">' +
+        '<div class="modal-header"><h3>Reset Password</h3><button class="icon-btn" type="button" id="close-forgot-modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>' +
+        '<p style="font-size:13px; color:var(--color-navy-muted); line-height:1.5;">Enter your email and we\'ll send you a reset link.</p>' +
+        '<form class="form-stack" id="forgot-form" novalidate>' +
+        '<div class="field-group"><label class="field-label" for="forgot-email">Email</label><input id="forgot-email" type="email" class="input-control no-left-icon" placeholder="alex@flowday.app" /></div>' +
+        '<div style="display:flex; gap:10px;"><button class="btn btn-secondary" style="flex:1;" type="button" id="cancel-forgot">Cancel</button><button class="btn btn-primary" style="flex:1;" type="submit">Send Link</button></div>' +
+        '</form></div>';
+
+      document.getElementById('close-forgot-modal').addEventListener('click', closeModal);
+      document.getElementById('cancel-forgot').addEventListener('click', closeModal);
+      document.getElementById('forgot-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        closeModal();
+        showToast('Password reset link sent!', 'success');
+      });
+    });
+
+    function closeModal() {
+      modalBackdrop.classList.add('hidden');
+      modalContainer.classList.add('hidden');
+      modalContainer.innerHTML = '';
+    }
+
+    modalBackdrop.addEventListener('click', closeModal);
+
+    // Login form submission
+    document.getElementById('auth-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var valid = true;
+      var email = emailEl.value.trim();
+      var pw = pwEl.value.trim();
+
+      emailErr.classList.add('hidden');
+      pwErr.classList.add('hidden');
+      emailEl.classList.remove('is-invalid');
+      pwEl.classList.remove('is-invalid');
+
+      if (!email) {
+        emailErrText.textContent = 'Email address is required.';
+        emailErr.classList.remove('hidden');
+        emailEl.classList.add('is-invalid');
+        valid = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailErrText.textContent = 'Enter a valid email address.';
+        emailErr.classList.remove('hidden');
+        emailEl.classList.add('is-invalid');
+        valid = false;
+      }
+
+      if (!pw) {
+        pwErrText.textContent = 'Password is required.';
+        pwErr.classList.remove('hidden');
+        pwEl.classList.add('is-invalid');
+        valid = false;
+      } else if (pw.length < 6) {
+        pwErrText.textContent = 'Password must be at least 6 characters.';
+        pwErr.classList.remove('hidden');
+        pwEl.classList.add('is-invalid');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      // Check demo credentials
+      if (email.toLowerCase() !== 'alex@flowday.app' || pw !== 'flowday123') {
+        // Show invalid credentials modal
+        modalBackdrop.classList.remove('hidden');
+        modalContainer.classList.remove('hidden');
+        modalContainer.innerHTML = '<div class="modal-card" style="text-align:center;">' +
+          '<div style="width:52px; height:52px; border-radius:16px; background:var(--color-error-soft); color:var(--color-error); display:grid; place-items:center; margin:0 auto;">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>' +
+          '<h3 style="font-family:var(--font-display); font-size:18px;">Incorrect Credentials</h3>' +
+          '<p style="font-size:13px; color:var(--color-navy-muted); line-height:1.5;">Try <strong>alex@flowday.app</strong> / <strong>flowday123</strong>.</p>' +
+          '<button class="btn btn-primary btn-full" type="button" id="try-again-btn">Try Again</button></div>';
+        document.getElementById('try-again-btn').addEventListener('click', closeModal);
+        return;
+      }
+
+      // Show loading
+      loginBtn.disabled = true;
+      loginBtn.innerHTML = '<span class="spinner"></span> Signing in…';
+
+      setTimeout(function() {
+        showToast('Login successful! Welcome back.', 'success');
+        setTimeout(function() {
+          window.location.href = 'permission.html';
+        }, 600);
+      }, 700);
+    });
+  })();
+  </script>
+</body>
+</html>
+

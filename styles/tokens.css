@@ -1,0 +1,59 @@
+:root {
+  /* Primary Brand Palette */
+  --color-indigo: #5146E5;
+  --color-indigo-hover: #4338CA;
+  --color-indigo-active: #3730A3;
+  --color-white: #FFFFFF;
+  --color-lavender: #F3F1FF;
+  --color-lavender-border: #E2DCFF;
+
+  /* Secondary Palette */
+  --color-grey-bg: #F5F6FA;
+  --color-navy: #20243A;
+  --color-navy-muted: #5A607F;
+  --color-navy-subtle: #8C92AC;
+  --color-green: #22B573;
+  --color-green-soft: #E9F9F1;
+
+  /* Semantic & Priority Colors */
+  --color-error: #E5484D;
+  --color-error-soft: #FFF0F0;
+  --color-warning: #F59E0B;
+  --color-warning-soft: #FEF7E6;
+  --color-border: #E8EAF2;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Poppins', 'Inter', sans-serif;
+
+  /* 8-Point Spacing System */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radii (16–24px primary) */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(32, 36, 58, 0.05);
+  --shadow-md: 0 8px 24px rgba(32, 36, 58, 0.08);
+  --shadow-lg: 0 16px 40px rgba(32, 36, 58, 0.14);
+  --shadow-indigo: 0 10px 24px rgba(81, 70, 229, 0.28);
+
+  /* Animation Timing (200-350ms standard) */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 280ms;
+  --duration-slow: 350ms;
+}
+

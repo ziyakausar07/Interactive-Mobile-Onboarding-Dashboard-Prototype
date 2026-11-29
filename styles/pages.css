@@ -1,0 +1,53 @@
+/* ===== Pages-specific shared styles ===== */
+
+/* Page navigation bar at the bottom of each standalone page */
+.page-nav-strip {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--color-border);
+  padding: 8px 12px 10px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  z-index: 100;
+  box-shadow: 0 -4px 16px rgba(32, 36, 58, 0.06);
+}
+
+.page-nav-strip a {
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-navy-muted);
+  background: var(--color-grey-bg);
+  transition: all var(--duration-fast) var(--ease-standard);
+  white-space: nowrap;
+}
+
+.page-nav-strip a:hover {
+  background: var(--color-lavender);
+  color: var(--color-indigo);
+}
+
+.page-nav-strip a.current {
+  background: var(--color-indigo);
+  color: var(--color-white);
+  box-shadow: 0 3px 10px rgba(81, 70, 229, 0.25);
+  pointer-events: none;
+}
+
+/* Standalone page device wrapper */
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px 72px;
+}
+
