@@ -8,8 +8,8 @@
 
 ## 🔗 Prototype & Demo Links
 
-- **Public Figma Prototype URL:** `TODO: Paste your Figma public share link here (Anyone with the link → Can view)`
-- **Demo Recording (Video / GIF):** `TODO: Add link or place recording in Figma/ or Documentation/`
+- **Figma Design File:** [Interactive Mobile Onboarding & Dashboard Prototype](https://www.figma.com/design/1a6xJRpfw5DVWXpJg2fB5K/Interactive-Mobile-Onboarding---Dashboard-Prototype?node-id=0-1&t=yiXs1owVQq6m0NoW-1)
+- **Demo Recording (Video / GIF):** `Add your screen-recording / GIF here (Figma Present mode ▶ → Share prototype)`
 - **Interactive Web Prototype:** Open [`index.html`](./index.html) or individual screens inside [`pages/`](./pages/)
 
 ---

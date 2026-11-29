@@ -3,7 +3,8 @@
 Place your exported `.fig` file inside this `Figma/` folder before final submission.
 
 ## Public Share Link
-- **Figma Prototype URL:** `TODO: Paste public Figma link here`
+- **Figma Design URL:** https://www.figma.com/design/1a6xJRpfw5DVWXpJg2fB5K/Interactive-Mobile-Onboarding---Dashboard-Prototype?node-id=0-1&t=yiXs1owVQq6m0NoW-1
+- **Figma Prototype URL (clickable):** Generate from Figma → Present (▶) → Share prototype → Copy link (`/proto/` URL)
 
 ## Checklist in Figma
 1. Import screens from `Screenshots/` (cropped to the `390 × 844` frame without the web nav strip) or via `html.to.design` from `pages/`.
